@@ -579,6 +579,10 @@ declare class ECatCourse extends EndpointCategory {
      *   the groups the assignments came from. Only the assignments listed in
      *   assignmentIds are copied either way: a group that has none of them is
      *   created empty
+     * @param {number[]} [opts.include.questionBankIds = []] list of classic quiz
+     *   question bank ids to include. Without these, the question groups in the
+     *   copied quizzes that pull from a bank are left without one. Only banks in
+     *   the source course can be copied
      * @param {number[]} [opts.include.announcementIds = []] list of announcement
      *   ids to include
      * @param {number[]} [opts.include.discussionIds = []] list of discussion ids
@@ -612,6 +616,7 @@ declare class ECatCourse extends EndpointCategory {
             quizIds?: number[];
             assignmentIds?: number[];
             assignmentGroupIds?: number[];
+            questionBankIds?: number[];
             announcementIds?: number[];
             discussionTopicsIds?: number[];
             moduleIds?: number[];
