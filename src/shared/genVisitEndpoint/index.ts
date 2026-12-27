@@ -196,6 +196,13 @@ const genVisitEndpoint = (defaults: SharedArgs) => {
           try {
             parsedBody = JSON.parse(response.body);
           } catch (err) {
+            if (response.status < 200 || response.status >= 300) {
+              throw new CACCLError({
+                message: `We could not communicate with Canvas (HTTP ${response.status}). Please try again from your Canvas course site.`,
+                code: ErrorCode.Unknown,
+              });
+            }
+
             throw new CACCLError({
               message: 'We couldn\'t understand Canvas\'s response because it was malformed. Please contact an admin if this continues to occur.',
               code: ErrorCode.Malformed,
